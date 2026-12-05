@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BetterDock</AssemblyName>
+    <RootNamespace>Dock2</RootNamespace>
+    <Product>BetterDock</Product>
+    <AssemblyTitle>BetterDock</AssemblyTitle>
+    <Description>BetterDock - Windows 11 桌面 Dock</Description>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <InformationalVersion>1.1.0</InformationalVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>AnyCPU;x64</Platforms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\AppIcon.ico" />
+  </ItemGroup>
+
+  <!-- 构建后把可启动文件复制到项目根目录（.../BetterDock/） -->
+  <Target Name="CopyLaunchFilesToRoot" AfterTargets="Build" Condition="'$(SkipRootCopy)' != 'true'">
+    <ItemGroup>
+      <LaunchFiles Include="$(TargetDir)$(TargetName).exe" />
+      <LaunchFiles Include="$(TargetDir)$(TargetName).dll" />
+      <LaunchFiles Include="$(TargetDir)$(TargetName).deps.json" />
+      <LaunchFiles Include="$(TargetDir)$(TargetName).runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LaunchFiles)" DestinationFolder="$(MSBuildProjectDirectory)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
